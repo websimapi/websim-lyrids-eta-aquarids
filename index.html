@@ -74,6 +74,13 @@
           <h3>Your Meteor Catches: <span id="user-score">0</span></h3>
           <h3>Total Player Catches: <span id="total-score">0</span></h3>
           <div class="players-online">Players online: <span id="player-count">1</span></div>
+          
+          <div class="leaderboard">
+            <h3>Top Meteor Catchers</h3>
+            <div class="leaderboard-list" id="leaderboard-list">
+              <div class="no-players">Be the first to catch meteors!</div>
+            </div>
+          </div>
         </div>
         
         <div class="game-instructions">
@@ -97,6 +104,9 @@
         color: getRandomColor(),
         name: room.peers[room.clientId].username || 'Stargazer'
       });
+      
+      // Make room globally accessible for tab switching
+      window.room = room;
       
       // Initialize the room state if it doesn't exist
       if (!room.roomState.meteorShower) {
@@ -210,6 +220,9 @@
           }
         }
       });
+      
+      // Update leaderboard after rendering players
+      updateLeaderboard(room);
     }
     
     function renderMeteors(meteors, container, room) {
@@ -429,6 +442,66 @@
     function updatePlayerCount(room) {
       const count = Object.keys(room.presence).length;
       document.getElementById('player-count').textContent = count;
+    }
+    
+    function updateLeaderboard(room) {
+      const leaderboardList = document.getElementById('leaderboard-list');
+      leaderboardList.innerHTML = '';
+      
+      // Get all players with scores
+      const players = Object.keys(room.presence)
+        .map(clientId => {
+          const playerData = room.presence[clientId];
+          const peerInfo = room.peers[clientId] || {};
+          return {
+            id: clientId,
+            name: playerData.name || peerInfo.username || 'Stargazer',
+            score: playerData.score || 0,
+            color: playerData.color || '#ffffff'
+          };
+        })
+        .filter(player => player.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3); // Top 3 players
+      
+      if (players.length === 0) {
+        const noPlayers = document.createElement('div');
+        noPlayers.className = 'no-players';
+        noPlayers.textContent = 'Be the first to catch meteors!';
+        leaderboardList.appendChild(noPlayers);
+        return;
+      }
+      
+      players.forEach((player, index) => {
+        const playerItem = document.createElement('div');
+        playerItem.className = 'leaderboard-item';
+        if (player.id === room.clientId) {
+          playerItem.classList.add('current-player');
+        }
+        
+        const medal = document.createElement('div');
+        medal.className = `medal medal-${index + 1}`;
+        medal.textContent = index + 1;
+        
+        const colorDot = document.createElement('div');
+        colorDot.className = 'color-dot';
+        colorDot.style.backgroundColor = player.color;
+        
+        const playerName = document.createElement('div');
+        playerName.className = 'leaderboard-name';
+        playerName.textContent = player.name;
+        
+        const playerScore = document.createElement('div');
+        playerScore.className = 'leaderboard-score';
+        playerScore.textContent = player.score;
+        
+        playerItem.appendChild(medal);
+        playerItem.appendChild(colorDot);
+        playerItem.appendChild(playerName);
+        playerItem.appendChild(playerScore);
+        
+        leaderboardList.appendChild(playerItem);
+      });
     }
     
     function getRandomColor() {
