@@ -35,6 +35,7 @@
   <meta name="revisit-after" content="7 days">
 
   <link rel="stylesheet" href="styles.css">
+  <script src="meteor-resources.js" defer></script>
 </head>
 <body>
   <div id="app">
@@ -85,6 +86,16 @@
         
         <div class="game-instructions">
           <p>Move your cursor to catch falling meteors! Each player can catch different meteors. Work together to catch them all!</p>
+        </div>
+        
+        <div class="learn-more-container">
+          <button id="learn-more-toggle" class="learn-more-toggle" onclick="toggleLearnMoreSection()">Show Resources</button>
+          <div id="learn-more-section" class="learn-more-section">
+            <h3>Learn More About Meteor Showers</h3>
+            <ul id="learn-more-list" class="learn-more-list">
+              <!-- Resources will be populated by JavaScript -->
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -510,6 +521,18 @@
         '#EF476F', '#FFC43D', '#1B9AAA', '#6A4C93', '#F15BB5'
       ];
       return colors[Math.floor(Math.random() * colors.length)];
+    }
+    
+    function toggleLearnMoreSection() {
+      const learnMoreSection = document.getElementById('learn-more-section');
+      learnMoreSection.classList.toggle('hidden');
+      
+      const learnMoreToggle = document.getElementById('learn-more-toggle');
+      if (learnMoreSection.classList.contains('hidden')) {
+        learnMoreToggle.textContent = 'Show Resources';
+      } else {
+        learnMoreToggle.textContent = 'Hide Resources';
+      }
     }
   </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
