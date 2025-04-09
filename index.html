@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>April 2025 Meteor Showers: Lyrids & Eta Aquarids Viewing Guide</title>
+  <meta name="description" content="Witness the spectacular Lyrids & Eta Aquarids meteor showers in April 2025. Best viewing dates, locations, and photography tips for stargazers.">
+  <meta name="keywords" content="Lyrid meteor shower 2025, Eta Aquarids 2025, April meteor showers, stargazing guide 2025, meteor shower photography, best viewing times, night sky events April 2025">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lyrids & Eta Aquarids: Complete April 2025 Meteor Shower Guide">
+  <meta property="og:description" content="Don't miss April 2025's celestial spectacles! Our comprehensive guide to the Lyrids and Eta Aquarids meteor showers with peak times and viewing tips.">
+  <meta property="og:image" content="https://example.com/meteor-showers-april-2025.jpg">
+  <meta property="og:url" content="https://example.com/april-meteor-showers-2025">
+  
+  <!-- Twitter Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="April 2025 Meteor Showers: When and How to Watch">
+  <meta name="twitter:description" content="Mark your calendar for the Lyrids & Eta Aquarids meteor showers in April 2025. Expert viewing tips for all skill levels!">
+  <meta name="twitter:image" content="https://example.com/meteor-showers-april-2025.jpg">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://example.com/april-meteor-showers-2025">
+  
+  <!-- Region-specific Meta Tags -->
+  <meta name="geo.region" content="US-CA">
+  <meta name="geo.placename" content="West Coast">
+  
+  <!-- Additional Meta Tags -->
+  <meta name="author" content="Astronomy Enthusiasts">
+  <meta name="robots" content="index, follow">
+  <meta name="revisit-after" content="7 days">
+
+  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    // Initialize the websocket connection when the page loads
+    document.addEventListener('DOMContentLoaded', async () => {
+      const app = document.getElementById('app');
+      
+      try {
+        // Create meta tag generator UI
+        createMetaTagGenerator(app);
+      } catch (error) {
+        console.error('Error initializing application:', error);
+        app.innerHTML = `<div class="error">Failed to initialize the application. Please try again.</div>`;
+      }
+    });
+
+    function createMetaTagGenerator(container) {
+      container.innerHTML = `
+        <div class="meta-generator">
+          <h1>Realtime SEO Meta Tag Generator</h1>
+          
+          <div class="form-container">
+            <h2>Customize Your SEO Meta Tags</h2>
+            
+            <div class="form-group">
+              <label for="pageTitle">Page Title:</label>
+              <input type="text" id="pageTitle" value="April 2025 Meteor Showers: Lyrids & Eta Aquarids Viewing Guide" placeholder="Enter page title">
+            </div>
+            
+            <div class="form-group">
+              <label for="description">Description:</label>
+              <textarea id="description" rows="3" placeholder="Enter meta description">Witness the spectacular Lyrids & Eta Aquarids meteor showers in April 2025. Best viewing dates, locations, and photography tips for stargazers.</textarea>
+              <div class="char-count"><span id="descCharCount">154</span>/160 characters</div>
+            </div>
+            
+            <div class="form-group">
+              <label for="keywords">Keywords (comma separated):</label>
+              <textarea id="keywords" rows="2" placeholder="Enter keywords">Lyrid meteor shower 2025, Eta Aquarids 2025, April meteor showers, stargazing guide 2025</textarea>
+            </div>
+            
+            <div class="form-group">
+              <label for="ogTitle">OG Title:</label>
+              <input type="text" id="ogTitle" value="Lyrids & Eta Aquarids: Complete April 2025 Meteor Shower Guide" placeholder="Enter Open Graph title">
+            </div>
+            
+            <div class="form-group">
+              <label for="ogDescription">OG Description:</label>
+              <textarea id="ogDescription" rows="3" placeholder="Enter Open Graph description">Don't miss April 2025's celestial spectacles! Our comprehensive guide to the Lyrids and Eta Aquarids meteor showers with peak times and viewing tips.</textarea>
+            </div>
+            
+            <div class="form-group">
+              <label for="audience">Target Audience:</label>
+              <select id="audience">
+                <option value="general">General Stargazers</option>
+                <option value="west-coast">U.S. West Coast Viewers</option>
+                <option value="amateur">Amateur Astronomers</option>
+                <option value="photographers">Astrophotographers</option>
+                <option value="families">Families with Children</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="canonicalUrl">Canonical URL:</label>
+              <input type="text" id="canonicalUrl" value="https://example.com/april-meteor-showers-2025" placeholder="Enter canonical URL">
+            </div>
+            
+            <button id="generateBtn">Generate Meta Tags</button>
+          </div>
+          
+          <div class="result-container">
+            <h2>Generated Meta Tags</h2>
+            <div class="code-box">
+              <pre id="metaResult"><code>&lt;!-- Loading... --&gt;</code></pre>
+              <button id="copyBtn" class="copy-btn">Copy to Clipboard</button>
+            </div>
+          </div>
+          
+          <div class="preview-container">
+            <h2>Search Result Preview</h2>
+            <div class="search-preview">
+              <div class="search-title" id="previewTitle">April 2025 Meteor Showers: Lyrids & Eta Aquarids Viewing Guide</div>
+              <div class="search-url" id="previewUrl">https://example.com/april-meteor-showers-2025</div>
+              <div class="search-description" id="previewDesc">Witness the spectacular Lyrids & Eta Aquarids meteor showers in April 2025. Best viewing dates, locations, and photography tips for stargazers.</div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      // Add event listeners
+      setupEventListeners();
+      
+      // Generate initial meta tags
+      generateMetaTags();
+    }
+
+    function setupEventListeners() {
+      const generateBtn = document.getElementById('generateBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const descriptionInput = document.getElementById('description');
+      const descCharCount = document.getElementById('descCharCount');
+      const audienceSelect = document.getElementById('audience');
+      
+      // Character count for description
+      descriptionInput.addEventListener('input', () => {
+        const count = descriptionInput.value.length;
+        descCharCount.textContent = count;
+        if (count > 160) {
+          descCharCount.classList.add('over-limit');
+        } else {
+          descCharCount.classList.remove('over-limit');
+        }
+      });
+      
+      // Generate button
+      generateBtn.addEventListener('click', generateMetaTags);
+      
+      // Audience selector
+      audienceSelect.addEventListener('change', updateAudienceTags);
+      
+      // Copy button
+      copyBtn.addEventListener('click', () => {
+        const metaResult = document.getElementById('metaResult');
+        navigator.clipboard.writeText(metaResult.textContent)
+          .then(() => {
+            copyBtn.textContent = 'Copied!';
+            setTimeout(() => {
+              copyBtn.textContent = 'Copy to Clipboard';
+            }, 2000);
+          })
+          .catch(err => {
+            console.error('Failed to copy text: ', err);
+          });
+      });
+    }
+
+    function generateMetaTags() {
+      const pageTitle = document.getElementById('pageTitle').value;
+      const description = document.getElementById('description').value;
+      const keywords = document.getElementById('keywords').value;
+      const ogTitle = document.getElementById('ogTitle').value;
+      const ogDescription = document.getElementById('ogDescription').value;
+      const canonicalUrl = document.getElementById('canonicalUrl').value;
+      
+      // Update the preview
+      document.getElementById('previewTitle').textContent = pageTitle;
+      document.getElementById('previewUrl').textContent = canonicalUrl;
+      document.getElementById('previewDesc').textContent = description;
+      
+      let metaTags = `<title>${pageTitle}</title>
+<meta name="description" content="${description}" />
+<meta name="keywords" content="${keywords}" />
+
+<!-- Open Graph Meta Tags -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="${ogTitle}" />
+<meta property="og:description" content="${ogDescription}" />
+<meta property="og:image" content="https://example.com/meteor-showers-april-2025.jpg" />
+<meta property="og:url" content="${canonicalUrl}" />
+
+<!-- Twitter Meta Tags -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${pageTitle}" />
+<meta name="twitter:description" content="${description}" />
+<meta name="twitter:image" content="https://example.com/meteor-showers-april-2025.jpg" />
+
+<!-- Canonical URL -->
+<link rel="canonical" href="${canonicalUrl}" />`;
+      
+      // Add audience-specific tags
+      const audience = document.getElementById('audience').value;
+      const audienceTags = getAudienceSpecificTags(audience);
+      
+      if (audienceTags) {
+        metaTags += `\n\n<!-- Audience-Specific Meta Tags -->\n${audienceTags}`;
+      }
+      
+      document.getElementById('metaResult').textContent = metaTags;
+    }
+
+    function updateAudienceTags() {
+      generateMetaTags();
+    }
+
+    function getAudienceSpecificTags(audience) {
+      switch(audience) {
+        case 'west-coast':
+          return `<meta name="geo.region" content="US-CA" />
+<meta name="geo.placename" content="West Coast" />
+<meta name="geo.position" content="36.7783;-119.4179" />
+<meta name="ICBM" content="36.7783, -119.4179" />`;
+          
+        case 'amateur':
+          return `<meta name="article:tag" content="amateur astronomy" />
+<meta name="article:tag" content="telescope viewing" />
+<meta name="article:tag" content="celestial events 2025" />`;
+          
+        case 'photographers':
+          return `<meta name="article:tag" content="astrophotography" />
+<meta name="article:tag" content="night sky photography" />
+<meta name="article:tag" content="meteor photography tips" />
+<meta property="og:image:alt" content="Long exposure photograph of Lyrid meteor shower streaks across the night sky" />`;
+          
+        case 'families':
+          return `<meta name="article:tag" content="family stargazing" />
+<meta name="article:tag" content="kids astronomy" />
+<meta name="article:tag" content="meteor shower events for children" />
+<meta name="article:tag" content="beginner astronomy" />`;
+          
+        default:
+          return null;
+      }
+    }
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
