@@ -74,6 +74,13 @@ h3 {
   font-size: 18px;
 }
 
+h4 {
+  color: #4fd1c5;
+  margin-top: 0;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
 .shower-info {
   display: flex;
   margin-bottom: 15px;
@@ -226,6 +233,33 @@ h3 {
   line-height: 1.5;
 }
 
+.viewing-tips {
+  background-color: #2d3748;
+  padding: 12px;
+  border-radius: 5px;
+  margin-top: 15px;
+  margin-bottom: 10px;
+}
+
+.viewing-tips ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.viewing-tips li {
+  padding: 4px 0 4px 20px;
+  position: relative;
+  font-size: 14px;
+}
+
+.viewing-tips li:before {
+  content: '→';
+  color: #f6ad55;
+  position: absolute;
+  left: 0;
+}
+
 /* Meteor styling */
 .meteor {
   position: absolute;
@@ -357,6 +391,15 @@ h3 {
     width: 16px;
     height: 16px;
     font-size: 10px;
+  }
+  
+  .viewing-tips {
+    padding: 10px;
+  }
+  
+  .viewing-tips li {
+    font-size: 13px;
+    padding: 3px 0 3px 16px;
   }
 }
 
