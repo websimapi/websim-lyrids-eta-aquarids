@@ -156,6 +156,7 @@ const meteorViewingGuide = {
 function populateViewingGuides() {
   updateLyridDetails();
   updateEtaAquaridDetails();
+  updateViewingGuideInfo();
 }
 
 function updateLyridDetails() {
@@ -204,6 +205,48 @@ function updateEtaAquaridDetails() {
       <ul>
         ${eta.viewing_tips.map(tip => `<li>${tip}</li>`).join('')}
       </ul>
+    </div>
+  `;
+}
+
+function updateViewingGuideInfo() {
+  const viewingGuideInfo = document.getElementById('viewing-guide-info');
+  if (!viewingGuideInfo) return;
+  
+  viewingGuideInfo.innerHTML = `
+    <h2>Meteor Shower Viewing Guide</h2>
+    
+    <div class="viewing-section">
+      <h4>General Viewing Advice</h4>
+      <ul class="viewing-tips-list">
+        ${meteorViewingGuide.general_advice.map(tip => `<li>${tip}</li>`).join('')}
+      </ul>
+    </div>
+    
+    <div class="viewing-section">
+      <h4>Lyrid Meteor Shower</h4>
+      <p><strong>Active Period:</strong> ${formatDate(meteorViewingGuide.meteor_showers[0].active_period.start)} to ${formatDate(meteorViewingGuide.meteor_showers[0].active_period.end)}</p>
+      <p><strong>Peak:</strong> ${meteorViewingGuide.meteor_showers[0].peak_time}</p>
+      <p><strong>Radiant:</strong> ${meteorViewingGuide.meteor_showers[0].radiant}</p>
+      <div class="viewing-tips">
+        <h4>Tips:</h4>
+        <ul>
+          ${meteorViewingGuide.meteor_showers[0].viewing_tips.map(tip => `<li>${tip}</li>`).join('')}
+        </ul>
+      </div>
+    </div>
+    
+    <div class="viewing-section">
+      <h4>Eta Aquarid Meteor Shower</h4>
+      <p><strong>Active Period:</strong> ${formatDate(meteorViewingGuide.meteor_showers[1].active_period.start)} to ${formatDate(meteorViewingGuide.meteor_showers[1].active_period.end)}</p>
+      <p><strong>Peak:</strong> ${meteorViewingGuide.meteor_showers[1].peak_time}</p>
+      <p><strong>Radiant:</strong> ${meteorViewingGuide.meteor_showers[1].radiant}</p>
+      <div class="viewing-tips">
+        <h4>Tips:</h4>
+        <ul>
+          ${meteorViewingGuide.meteor_showers[1].viewing_tips.map(tip => `<li>${tip}</li>`).join('')}
+        </ul>
+      </div>
     </div>
   `;
 }
